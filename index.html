@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TecnoFix | Tecnología, accesorios y reparación</title>
+<meta name="description" content="TecnoFix Tonalá, Chiapas. Celulares, accesorios, personalización y reparación de equipos.">
+<style>
+:root{--bg:#f5f7fb;--dark:#111827;--muted:#64748b;--primary:#2563eb;--primary2:#0ea5e9;--card:#fff;--line:#e5e7eb;--shadow:0 15px 40px rgba(15,23,42,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(3,15,30,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(56,189,248,.28)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px;color:#fff}
+.brand img{height:48px;width:auto;object-fit:contain}
+nav{display:flex;gap:24px;align-items:center;font-weight:700;font-size:14px}
+nav a{color:#dbeafe}nav a:hover{color:#38bdf8}
+.header-contact{color:#dbeafe;font-size:11px;line-height:1.35;text-align:right;white-space:nowrap}
+.header-contact div:first-child{font-weight:800}
+.header-contact div:last-child{color:#93c5fd}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;background:#0b1f36;color:#fff;font-weight:800;border:1px solid rgba(56,189,248,.25)}
+.btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 10px 25px rgba(37,99,235,.25)}
+.hero{padding:78px 0 60px;background:radial-gradient(circle at 78% 22%,rgba(14,165,233,.30) 0,transparent 34%),radial-gradient(circle at 15% 80%,rgba(37,99,235,.20) 0,transparent 30%),linear-gradient(135deg,#020b18 0%,#071d36 55%,#0a2a4d 100%);color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.kicker{display:inline-block;padding:8px 12px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-weight:900;font-size:13px;margin-bottom:18px}
+h1{font-size:clamp(40px,7vw,72px);line-height:.98;letter-spacing:-2px;margin-bottom:20px}
+.hero p{font-size:18px;color:#cbd5e1;max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-card{background:linear-gradient(145deg,#06172b,#0b3153);border:1px solid rgba(56,189,248,.35);border-radius:28px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.hero-card img{width:100%;max-height:290px;object-fit:contain}
+.hero-card .glow{position:absolute;width:220px;height:220px;background:#0ea5e9;border-radius:50%;filter:blur(70px);right:-70px;top:-70px;z-index:0;opacity:.45}
+.hero-card img{position:relative;z-index:1;filter:drop-shadow(0 10px 30px rgba(14,165,233,.18))}
+section{padding:72px 0}
+.about-section{background:linear-gradient(180deg,#f5f7fb 0%,#eaf4ff 100%);position:relative;overflow:hidden}
+.about-section:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(14,165,233,.12);filter:blur(10px);right:-180px;top:-160px}
+.about-section:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(37,99,235,.08);filter:blur(12px);left:-160px;bottom:-160px}
+.about-section .container{position:relative;z-index:1}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:30px}
+.about-intro{max-width:760px;margin-bottom:28px;color:#475569;font-size:16px}
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;margin-bottom:20px}
+.about-card{background:rgba(255,255,255,.94);border:1px solid #dbeafe;border-radius:22px;padding:28px;box-shadow:0 12px 30px rgba(15,23,42,.07);position:relative;overflow:hidden}
+.about-card:before{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:linear-gradient(180deg,var(--primary2),var(--primary))}
+.about-card h3{font-size:15px;color:#1d4ed8;letter-spacing:1.2px;margin-bottom:12px}
+.about-card p{color:#475569;font-size:15px;line-height:1.8}
+.values-card{background:linear-gradient(135deg,#06172b,#0b3153);color:#fff;border:1px solid rgba(56,189,248,.35);border-radius:22px;padding:28px;box-shadow:0 18px 45px rgba(2,11,24,.18)}
+.values-card h3{color:#7dd3fc;font-size:15px;letter-spacing:1.2px;margin-bottom:18px}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.value-item{background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.16);border-radius:15px;padding:14px 15px}
+.value-item strong{display:block;color:#fff;font-size:14px;margin-bottom:4px}
+.value-item span{display:block;color:#cbd5e1;font-size:13px;line-height:1.55}
+
+.eyebrow{color:var(--primary);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}
+h2{font-size:36px;line-height:1.1;margin-top:7px}
+.section-head p{color:var(--muted);max-width:620px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature{background:#fff;border:1px solid var(--line);padding:22px;border-radius:18px}
+.feature strong{display:block;margin-bottom:5px}
+.feature span{color:var(--muted);font-size:14px}
+.catalog-controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.search{flex:1;min-width:240px;padding:14px 16px;border:1px solid #cbd5e1;border-radius:12px;font-size:15px;outline:none;background:#fff}
+.search:focus{border-color:var(--primary);box-shadow:0 0 0 4px #dbeafe}
+.filter{padding:12px 16px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
+.filter.active,.filter:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 5px 18px rgba(15,23,42,.05);transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-img{height:220px;background:#f8fafc;display:flex;align-items:center;justify-content:center;padding:20px;border-bottom:1px solid var(--line)}
+.card-img img{width:100%;height:100%;object-fit:contain}
+.card-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#2563eb;font-weight:900}
+h3{font-size:19px;line-height:1.2;margin:7px 0 8px}
+.card p{font-size:14px;color:var(--muted);flex:1}
+.price{font-size:23px;font-weight:950;margin:15px 0 12px}
+.small-btn{display:inline-flex;width:max-content;padding:9px 13px;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:900;font-size:13px}
+.small-btn:hover{background:#dbeafe}
+.services{background:#0f172a;color:#fff}
+.services .eyebrow{color:#7dd3fc}
+.services .section-head p{color:#cbd5e1}
+.services .card{color:var(--dark)}
+.videos{background:#fff}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.video-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#f8fafc}
+video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.video-card div{padding:15px}
+.video-card h3{font-size:17px}
+.video-card p{font-size:13px;color:var(--muted)}
+.contact{background:linear-gradient(135deg,#020b18,#062b52,#075985);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.contact p{color:#dbeafe;max-width:600px}
+.contact-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:25px;border-radius:20px}
+.contact-box div{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.contact-box div:last-child{border:0}
+footer{background:#020817;color:#94a3b8;padding:25px 0;font-size:13px;border-top:1px solid rgba(56,189,248,.18)}
+.hidden{display:none!important}
+@media(max-width:900px){.hero-grid,.contact-grid,.about-grid{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.grid,.video-grid{grid-template-columns:repeat(2,1fr)}.values-grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.header-contact{display:none}}
+@media(max-width:620px){.features,.grid,.video-grid,.values-grid{grid-template-columns:1fr}h1{font-size:48px}section{padding:55px 0}.section-head{display:block}.about-card,.values-card{padding:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#inicio">
+      <img src="assets/logo-tecnofix.png" alt="Logo TecnoFix">
+      <span>TECNOFIX</span>
+    </a>
+    <nav>
+      <a href="#quienes-somos">¿Quiénes somos?</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#videos">Videos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="header-contact">
+      <div>C. Independencia 10, 30500 Tonalá, Chis</div>
+      <div>Tel. 966 114 1374</div>
+    </div>
+    <a class="btn primary" href="#catalogo">Ver productos</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker">TONALÁ, CHIAPAS</span>
+      <h1>Tecnología y servicio en un solo lugar.</h1>
+      <p>Celulares, accesorios, fundas personalizadas y reparación de celulares y computadoras. Conoce nuestro catálogo y encuentra lo que necesitas.</p>
+      <div class="actions">
+        <a class="btn primary" href="#catalogo">Explorar catálogo</a>
+        <a class="btn" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="glow"></div>
+      <img src="assets/logo-tecnofix.png" alt="TecnoFix">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">¿Qué encontrarás?</div><h2>Todo para tus dispositivos</h2></div>
+      <p>Explora productos y servicios de TecnoFix. Los precios mostrados son referencias del catálogo proporcionado y pueden cambiar según disponibilidad, modelo y refacciones.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><strong>📱 Celulares</strong><span>Nuevos y seminuevos según existencias.</span></div>
+      <div class="feature"><strong>🎧 Accesorios</strong><span>Para celulares y computadoras.</span></div>
+      <div class="feature"><strong>🖨️ Personalización</strong><span>Fundas personalizadas por sublimación.</span></div>
+      <div class="feature"><strong>🔧 Reparación</strong><span>Mantenimiento y reparación de equipos.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="quienes-somos" class="about-section">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">¿Quiénes somos?</div><h2>Conoce TecnoFix</h2></div>
+      <p>Conoce nuestra misión, visión y los valores que nos representan.</p>
+    </div>
+
+    <p class="about-intro">En TecnoFix trabajamos para ofrecer productos y servicios tecnológicos con atención cercana, confianza y calidad, buscando satisfacer las necesidades de nuestros clientes.</p>
+
+    <div class="about-grid">
+      <article class="about-card">
+        <h3>MISIÓN</h3>
+        <p>Somos una empresa dedicada a la venta de celulares nuevos y seminuevos, accesorios para celulares y laptops, así como servicios de reparación y mantenimiento, brindando productos de calidad, precios accesibles, asesoramiento y servicio técnico, con atención personalizada a nuestros clientes. Ofrecemos productos de calidad y el mejor servicio.</p>
+      </article>
+
+      <article class="about-card">
+        <h3>VISIÓN</h3>
+        <p>Ser una de las mejores empresas a nivel estatal por la calidad de nuestros productos y la credibilidad en nuestros servicios.</p>
+      </article>
+    </div>
+
+    <article class="values-card">
+      <h3>VALORES</h3>
+      <div class="values-grid">
+        <div class="value-item"><strong>Responsabilidad</strong><span>Cumplir en tiempo y forma los productos y servicios acordados a nuestros clientes.</span></div>
+        <div class="value-item"><strong>Honestidad</strong><span>Ser éticos con nuestros precios, productos y reparaciones.</span></div>
+        <div class="value-item"><strong>Calidad</strong><span>Ofrecer productos y servicios que satisfagan las necesidades de nuestros clientes.</span></div>
+        <div class="value-item"><strong>Confianza</strong><span>Generar seguridad en cada compra y servicio.</span></div>
+        <div class="value-item"><strong>Innovación</strong><span>Buscar nuevos productos, servicios y formas de diferenciarnos.</span></div>
+        <div class="value-item"><strong>Compromiso</strong><span>Esforzarnos por brindar una buena atención a nuestros clientes.</span></div>
+        <div class="value-item"><strong>Gratitud</strong><span>Agradecer la confianza y preferencia de nuestros clientes.</span></div>
+        <div class="value-item"><strong>Empatía</strong><span>Escuchar y comprender las necesidades de nuestros clientes para brindarles los mejores servicios.</span></div>
+        <div class="value-item"><strong>Cercanía</strong><span>Dar siempre un trato amable y personalizado para brindarle confianza a nuestros clientes.</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">Catálogo</div><h2>Productos</h2></div>
+      <p>Busca por nombre o filtra por categoría.</p>
+    </div>
+    <div class="catalog-controls">
+      <input id="search" class="search" type="search" placeholder="Buscar producto...">
+      <button class="filter active" data-filter="all">Todos</button>
+      <button class="filter" data-filter="Celulares">Celulares</button>
+      <button class="filter" data-filter="Accesorios para celulares">Accesorios celular</button>
+      <button class="filter" data-filter="Accesorios para computadoras">Accesorios PC</button>
+      <button class="filter" data-filter="Fundas personalizadas">Personalización</button>
+    </div>
+    <div id="productGrid" class="grid">
+      
+      <article class="card" data-category="Celulares" data-name="apple iphone 14 pro max">
+        <div class="card-img"><img src="assets/catalog_image1.png" alt="Apple iPhone 14 Pro Max" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>Apple iPhone 14 Pro Max</h3>
+          <p>Pantalla grande, cámaras avanzadas y rendimiento de gama alta.</p>
+          <div class="price">$11,999 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="apple iphone 13">
+        <div class="card-img"><img src="assets/catalog_image2.png" alt="Apple iPhone 13" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>Apple iPhone 13</h3>
+          <p>Equipo versátil con pantalla OLED y cámara dual.</p>
+          <div class="price">$6,999 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="samsung galaxy s24 ultra">
+        <div class="card-img"><img src="assets/catalog_image3.png" alt="Samsung Galaxy S24 Ultra" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>Samsung Galaxy S24 Ultra</h3>
+          <p>Gama alta con pantalla amplia, cámara avanzada y S Pen.</p>
+          <div class="price">$17,999 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="samsung galaxy a55 5g">
+        <div class="card-img"><img src="assets/catalog_image4.png" alt="Samsung Galaxy A55 5G" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>Samsung Galaxy A55 5G</h3>
+          <p>Pantalla Super AMOLED, conectividad 5G y diseño resistente.</p>
+          <div class="price">$5,999 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="xiaomi 14t">
+        <div class="card-img"><img src="assets/catalog_image5.png" alt="Xiaomi 14T" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>Xiaomi 14T</h3>
+          <p>Pantalla fluida, cámaras de alta resolución y carga rápida.</p>
+          <div class="price">$8,799 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="redmi note 13 pro 5g">
+        <div class="card-img"><img src="assets/catalog_image6.png" alt="Redmi Note 13 Pro 5G" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>Redmi Note 13 Pro 5G</h3>
+          <p>Pantalla AMOLED, cámara de alta resolución y 5G.</p>
+          <div class="price">$4,999 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="poco x7 pro">
+        <div class="card-img"><img src="assets/catalog_image7.png" alt="POCO X7 Pro" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>POCO X7 Pro</h3>
+          <p>Rendimiento potente, pantalla fluida y batería de larga duración.</p>
+          <div class="price">$7,299 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="motorola moto g85 5g">
+        <div class="card-img"><img src="assets/catalog_image8.png" alt="Motorola Moto G85 5G" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>Motorola Moto G85 5G</h3>
+          <p>Pantalla pOLED, 5G y experiencia Android práctica.</p>
+          <div class="price">$4,499 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="huawei nova 12i">
+        <div class="card-img"><img src="assets/catalog_image9.png" alt="Huawei nova 12i" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>Huawei nova 12i</h3>
+          <p>Pantalla amplia, cámara principal de alta resolución.</p>
+          <div class="price">$3,599 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="honor x8b">
+        <div class="card-img"><img src="assets/catalog_image10.png" alt="HONOR X8b" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>HONOR X8b</h3>
+          <p>Diseño delgado, pantalla AMOLED y cámara de alta resolución.</p>
+          <div class="price">$3,899 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="oppo reno11 f 5g">
+        <div class="card-img"><img src="assets/catalog_image11.png" alt="OPPO Reno11 F 5G" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>OPPO Reno11 F 5G</h3>
+          <p>Diseño ligero, pantalla AMOLED y conectividad 5G.</p>
+          <div class="price">$5,499 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Celulares" data-name="zte blade v50 design">
+        <div class="card-img"><img src="assets/catalog_image12.png" alt="ZTE Blade V50 Design" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Celulares</span>
+          <h3>ZTE Blade V50 Design</h3>
+          <p>Diseño moderno, pantalla amplia y uso cotidiano.</p>
+          <div class="price">$2,599 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para celulares" data-name="cargador y adaptador de corriente">
+        <div class="card-img"><img src="assets/catalog_image13.png" alt="Cargador y adaptador de corriente" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para celulares</span>
+          <h3>Cargador y adaptador de corriente</h3>
+          <p>Carga práctica para dispositivos compatibles.</p>
+          <div class="price">$149 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para celulares" data-name="audífonos alámbricos">
+        <div class="card-img"><img src="assets/catalog_image14.png" alt="Audífonos alámbricos" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para celulares</span>
+          <h3>Audífonos alámbricos</h3>
+          <p>Audio sencillo con conexión por cable.</p>
+          <div class="price">$99 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para celulares" data-name="audífonos inalámbricos">
+        <div class="card-img"><img src="assets/catalog_image15.png" alt="Audífonos inalámbricos" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para celulares</span>
+          <h3>Audífonos inalámbricos</h3>
+          <p>Libertad de movimiento y conexión Bluetooth.</p>
+          <div class="price">$299 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para celulares" data-name="mica protectora para pantalla">
+        <div class="card-img"><img src="assets/catalog_image16.png" alt="Mica protectora para pantalla" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para celulares</span>
+          <h3>Mica protectora para pantalla</h3>
+          <p>Ayuda a proteger la pantalla de rayones y marcas.</p>
+          <div class="price">$79 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para celulares" data-name="protector de cámara">
+        <div class="card-img"><img src="assets/catalog_image17.jpg" alt="Protector de cámara" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para celulares</span>
+          <h3>Protector de cámara</h3>
+          <p>Protección adicional para los lentes del celular.</p>
+          <div class="price">$69 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para celulares" data-name="soporte para celular">
+        <div class="card-img"><img src="assets/catalog_image18.png" alt="Soporte para celular" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para celulares</span>
+          <h3>Soporte para celular</h3>
+          <p>Mantiene el teléfono en una posición cómoda.</p>
+          <div class="price">$99 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para celulares" data-name="conector otg">
+        <div class="card-img"><img src="assets/catalog_image19.png" alt="Conector OTG" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para celulares</span>
+          <h3>Conector OTG</h3>
+          <p>Permite conectar accesorios USB compatibles al celular.</p>
+          <div class="price">$89 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="teclado alámbrico o inalámbrico">
+        <div class="card-img"><img src="assets/catalog_image20.png" alt="Teclado alámbrico o inalámbrico" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Teclado alámbrico o inalámbrico</h3>
+          <p>Entrada de texto cómoda para computadora.</p>
+          <div class="price">$219 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="mouse alámbrico o inalámbrico">
+        <div class="card-img"><img src="assets/catalog_image21.png" alt="Mouse alámbrico o inalámbrico" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Mouse alámbrico o inalámbrico</h3>
+          <p>Control preciso del cursor para tareas diarias.</p>
+          <div class="price">$129 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="bocinas para computadora">
+        <div class="card-img"><img src="assets/catalog_image22.png" alt="Bocinas para computadora" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Bocinas para computadora</h3>
+          <p>Audio externo para música, videos y clases.</p>
+          <div class="price">$199 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="cámara web">
+        <div class="card-img"><img src="assets/catalog_image23.png" alt="Cámara web" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Cámara web</h3>
+          <p>Videollamadas y clases en línea.</p>
+          <div class="price">$299 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="memoria usb">
+        <div class="card-img"><img src="assets/catalog_image24.png" alt="Memoria USB" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Memoria USB</h3>
+          <p>Almacenamiento portátil para archivos.</p>
+          <div class="price">$129 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="disco duro externo">
+        <div class="card-img"><img src="assets/catalog_image25.png" alt="Disco duro externo" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Disco duro externo</h3>
+          <p>Respaldo y transporte de archivos.</p>
+          <div class="price">$999 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="unidad ssd">
+        <div class="card-img"><img src="assets/catalog_image26.jpg" alt="Unidad SSD" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Unidad SSD</h3>
+          <p>Almacenamiento rápido para equipos compatibles.</p>
+          <div class="price">$649 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="adaptador usb a hdmi">
+        <div class="card-img"><img src="assets/catalog_image27.png" alt="Adaptador USB a HDMI" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Adaptador USB a HDMI</h3>
+          <p>Conecta dispositivos compatibles a una pantalla HDMI.</p>
+          <div class="price">$249 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="adaptador usb a ethernet">
+        <div class="card-img"><img src="assets/catalog_image28.png" alt="Adaptador USB a Ethernet" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Adaptador USB a Ethernet</h3>
+          <p>Agrega conexión de red RJ45 a equipos compatibles.</p>
+          <div class="price">$199 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="lector sd y microsd usb">
+        <div class="card-img"><img src="assets/catalog_image29.png" alt="Lector SD y microSD USB" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Lector SD y microSD USB</h3>
+          <p>Lee tarjetas de memoria mediante USB.</p>
+          <div class="price">$129 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="cable hdmi o vga">
+        <div class="card-img"><img src="assets/catalog_image30.png" alt="Cable HDMI o VGA" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Cable HDMI o VGA</h3>
+          <p>Conexión de video según el equipo y la pantalla.</p>
+          <div class="price">$119 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="base enfriadora para laptop">
+        <div class="card-img"><img src="assets/catalog_image31.png" alt="Base enfriadora para laptop" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Base enfriadora para laptop</h3>
+          <p>Ayuda a mejorar el flujo de aire debajo de la laptop.</p>
+          <div class="price">$299 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Accesorios para computadoras" data-name="tapete para mouse">
+        <div class="card-img"><img src="assets/catalog_image32.png" alt="Tapete para mouse" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Accesorios para computadoras</span>
+          <h3>Tapete para mouse</h3>
+          <p>Superficie cómoda para deslizar el mouse.</p>
+          <div class="price">$89 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+      <article class="card" data-category="Fundas personalizadas" data-name="funda personalizada por sublimación">
+        <div class="card-img"><img src="assets/catalog_image16.png" alt="Funda personalizada por sublimación" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Fundas personalizadas</span>
+          <h3>Funda personalizada por sublimación</h3>
+          <p>Diseño con nombre, fotografía, frase o imagen elegida. Confirmar modelo de celular.</p>
+          <div class="price">$179 MXN</div>
+          <a class="small-btn" href="#contacto">Cotizar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="services">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">Servicios</div><h2>Reparación y mantenimiento</h2></div>
+      <p>Precios de mano de obra estimados; piezas, modelos y diagnóstico pueden cambiar el total.</p>
+    </div>
+    <div class="grid">
+      <article class="card service-card" data-category="Servicios para celulares" data-name="cambio de pantalla">
+        <div class="card-img"><img src="assets/catalog_image17.jpg" alt="Cambio de pantalla" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para celulares</span>
+          <h3>Cambio de pantalla</h3>
+          <p>Reemplazo de pantalla dañada; precio final según modelo y pieza.</p>
+          <div class="price">Desde $750 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para celulares" data-name="cambio de batería">
+        <div class="card-img"><img src="assets/catalog_image33.png" alt="Cambio de batería" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para celulares</span>
+          <h3>Cambio de batería</h3>
+          <p>Sustitución de batería; refacción se cotiza según equipo.</p>
+          <div class="price">Desde $450 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para celulares" data-name="reparación de centro de carga">
+        <div class="card-img"><img src="assets/catalog_image34.png" alt="Reparación de centro de carga" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para celulares</span>
+          <h3>Reparación de centro de carga</h3>
+          <p>Revisión y reparación del puerto de carga.</p>
+          <div class="price">Desde $450 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para celulares" data-name="diagnóstico de fallas">
+        <div class="card-img"><img src="assets/catalog_image35.jpg" alt="Diagnóstico de fallas" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para celulares</span>
+          <h3>Diagnóstico de fallas</h3>
+          <p>Evaluación inicial para identificar el problema.</p>
+          <div class="price">Desde $150 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para celulares" data-name="solución de problemas de software">
+        <div class="card-img"><img src="assets/catalog_image36.jpg" alt="Solución de problemas de software" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para celulares</span>
+          <h3>Solución de problemas de software</h3>
+          <p>Revisión de errores, bloqueos y funcionamiento del sistema.</p>
+          <div class="price">Desde $250 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para celulares" data-name="actualización y configuración">
+        <div class="card-img"><img src="assets/catalog_image36.jpg" alt="Actualización y configuración" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para celulares</span>
+          <h3>Actualización y configuración</h3>
+          <p>Actualización del sistema y configuración básica.</p>
+          <div class="price">Desde $180 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para celulares" data-name="mantenimiento preventivo">
+        <div class="card-img"><img src="assets/catalog_image37.jpg" alt="Mantenimiento preventivo" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para celulares</span>
+          <h3>Mantenimiento preventivo</h3>
+          <p>Limpieza y revisión general del equipo.</p>
+          <div class="price">Desde $250 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="mantenimiento preventivo y correctivo">
+        <div class="card-img"><img src="assets/catalog_image38.jpg" alt="Mantenimiento preventivo y correctivo" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Mantenimiento preventivo y correctivo</h3>
+          <p>Revisión general y solución de problemas detectados.</p>
+          <div class="price">Desde $400 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="limpieza interna de pc o laptop">
+        <div class="card-img"><img src="assets/catalog_image39.jpg" alt="Limpieza interna de PC o laptop" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Limpieza interna de PC o laptop</h3>
+          <p>Limpieza de polvo en ventiladores y componentes accesibles.</p>
+          <div class="price">Desde $350 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="formateo de equipo">
+        <div class="card-img"><img src="assets/catalog_image40.jpg" alt="Formateo de equipo" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Formateo de equipo</h3>
+          <p>Preparación del sistema; respaldo de datos se cotiza aparte.</p>
+          <div class="price">Desde $400 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="instalación de sistema operativo">
+        <div class="card-img"><img src="assets/catalog_image41.jpg" alt="Instalación de sistema operativo" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Instalación de sistema operativo</h3>
+          <p>Instalación y configuración básica; licencia no incluida.</p>
+          <div class="price">Desde $450 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="instalación de programas">
+        <div class="card-img"><img src="assets/catalog_image42.png" alt="Instalación de programas" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Instalación de programas</h3>
+          <p>Instalación de software solicitado y compatible.</p>
+          <div class="price">Desde $200 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="diagnóstico y reparación de fallas">
+        <div class="card-img"><img src="assets/catalog_image43.jpg" alt="Diagnóstico y reparación de fallas" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Diagnóstico y reparación de fallas</h3>
+          <p>Evaluación del hardware y software; reparación según diagnóstico.</p>
+          <div class="price">Desde $300 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="ampliación de memoria ram">
+        <div class="card-img"><img src="assets/catalog_image44.jpg" alt="Ampliación de memoria RAM" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Ampliación de memoria RAM</h3>
+          <p>Instalación de RAM; costo de la memoria se cotiza aparte.</p>
+          <div class="price">Desde $250 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="instalación o cambio de almacenamiento">
+        <div class="card-img"><img src="assets/catalog_image26.jpg" alt="Instalación o cambio de almacenamiento" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Instalación o cambio de almacenamiento</h3>
+          <p>Instalación de SSD o disco; refacción se cotiza aparte.</p>
+          <div class="price">Desde $300 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article>
+      <article class="card service-card" data-category="Servicios para computadoras" data-name="optimización del rendimiento">
+        <div class="card-img"><img src="assets/catalog_image44.jpg" alt="Optimización del rendimiento" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Servicios para computadoras</span>
+          <h3>Optimización del rendimiento</h3>
+          <p>Ajustes básicos para mejorar el funcionamiento del equipo.</p>
+          <div class="price">Desde $250 MXN</div>
+          <a class="small-btn" href="#contacto">Solicitar servicio</a>
+        </div>
+      </article></div>
+  </div>
+</section>
+
+<section id="videos" class="videos">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">Contenido</div><h2>Videos de TecnoFix</h2></div>
+      <p>Material incluido en el paquete que compartiste para mostrar procesos y contenido de la empresa.</p>
+    </div>
+    <div class="video-grid">
+      <article class="video-card"><video controls preload="metadata"><source src="assets/videodes.mp4" type="video/mp4"></video><div><h3>Desensamblar el Equipo</h3></div></article>
+      <article class="video-card"><video controls preload="metadata"><source src="assets/videomicro.mp4" type="video/mp4"></video><div><h3>Revision en el Microscopio</h3></div></article>
+      <article class="video-card"><video controls preload="metadata"><source src="assets/desconectar.mp4" type="video/mp4"></video><div><h3>Desconectar el Equipo</h3></div></article>
+      <article class="video-card"><video controls preload="metadata"><source src="assets/limpiar.mp4" type="video/mp4"></video><div><h3>Limpiar el Equipo</h3></div></article>
+      <article class="video-card"><video controls preload="metadata"><source src="assets/destornillar.mp4" type="video/mp4"></video><div><h3>Destornillar las Piezas</h3></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="container contact-grid">
+    <div>
+      <div class="eyebrow">Contacto</div>
+      <h2>¿Necesitas un producto o servicio?</h2>
+      <p>Revisa el catálogo, identifica lo que necesitas y solicita una cotización. Antes de cerrar una compra, confirma disponibilidad, modelo, capacidad y costo real.</p>
+      <div class="actions"><a class="btn primary" href="#catalogo">Volver al catálogo</a></div>
+    </div>
+    <div class="contact-box">
+      <div><strong>Empresa</strong><br>TecnoFix</div>
+      <div><strong>Ubicación</strong><br>C. Independencia 10, 30500 Tonalá, Chis</div>
+      <div><strong>Teléfono</strong><br>966 114 1374</div>
+      <div><strong>Especialidad</strong><br>Celulares · Accesorios · Personalización · Reparación</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">© 2026 TecnoFix · Tecnología y servicio en un solo lugar.</div>
+</footer>
+
+<script>
+const cards = [...document.querySelectorAll('.card')];
+const search = document.getElementById('search');
+const filters = [...document.querySelectorAll('.filter')];
+let active = 'all';
+
+function applyFilters(){
+  const q = search.value.trim().toLowerCase();
+  cards.forEach(card => {
+    const okCat = active === 'all' || card.dataset.category === active;
+    const okText = !q || card.dataset.name.includes(q) || card.dataset.category.toLowerCase().includes(q);
+    card.classList.toggle('hidden', !(okCat && okText));
+  });
+}
+search.addEventListener('input', applyFilters);
+filters.forEach(btn => btn.addEventListener('click', () => {
+  active = btn.dataset.filter;
+  filters.forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}));
+</script>
+</body>
+</html>
